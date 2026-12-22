@@ -1,8 +1,8 @@
 pre-commit:
   piped: true
   jobs:
-    - name: biome-fix
-      run: bun run check:fix --no-errors-on-unmatched --files-ignore-unknown=true {staged_files} || true
+    - name: biome-format
+      run: bun run check:fix --linter-enabled=false --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
       stage_fixed: true
 
     - name: biome-check
