@@ -9,8 +9,12 @@
 		"postbuild": "bun scripts/write-headers.js",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+		"typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"typecheck:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"format": "biome format --write",
+		"lint": "biome lint",
+		"check": "biome check",
+		"check:fix": "biome check --write"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.4.15",

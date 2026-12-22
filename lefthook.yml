@@ -1,5 +1,5 @@
 pre-commit:
-  commands:
-    biome-check:
-      run: bunx @biomejs/biome check --write --no-errors-on-unmatched --files-ignore-unknown=true --colors=off {staged_files}
+  jobs:
+    - name: biome
+      run: bun run check:fix --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
       stage_fixed: true
