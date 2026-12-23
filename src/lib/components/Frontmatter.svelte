@@ -181,7 +181,7 @@ function handleTagInputChange(e: Event) {
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<div class="fm-tags-wrapper" onclick={() => document.getElementById('fm-tags-input')?.focus()}>
 					{#each (docStore.currentDocument.metadata.tags || []) as tag, i (tag)}
-						<span class="fm-tag" class:duplicate={tag === duplicateTag}>
+						<span class={['fm-tag', { duplicate: tag === duplicateTag }]}>
 							{tag}
 							<button type="button" class="fm-tag-remove" aria-label="Remove tag" onclick={(e) => removeTag(i, e)}>
 								<X size={12} strokeWidth={2.5}/>
@@ -204,8 +204,10 @@ function handleTagInputChange(e: Event) {
 							<ul class="tag-suggestions" role="listbox">
 								{#each suggestions as suggestion, i (suggestion)}
 									<li
-										class="tag-suggestion-item"
-										class:active={i === activeSuggestionIndex}
+										class={[
+											'tag-suggestion-item',
+											{ active: i === activeSuggestionIndex },
+										]}
 										role="option"
 										aria-selected={i === activeSuggestionIndex}
 										onmousedown={(e) => { e.preventDefault(); applyTag(suggestion); }}

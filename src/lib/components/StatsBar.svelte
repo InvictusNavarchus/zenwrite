@@ -18,7 +18,7 @@ const stats = $derived.by(() => {
 </script>
 
 {#if stats}
-	<div class="stats-bar" class:zen={uiState.zenMode} aria-label="Document statistics">
+	<div class={['stats-bar', { zen: uiState.zenMode }]} aria-label="Document statistics">
 		<div class="stats-pill">
 			<span class="stat">
 				<span class="stat-value">{stats.words.toLocaleString()}</span>

@@ -192,9 +192,13 @@ $effect(() => {
 				{/if}
 
 				<button
-					class="action-btn primary"
-					class:loading={exportStatus === 'loading'}
-					class:success={exportStatus === 'done'}
+					class={[
+						'action-btn primary',
+						{
+							loading: exportStatus === 'loading',
+							success: exportStatus === 'done',
+						},
+					]}
 					onclick={handleExport}
 					disabled={exportStatus === 'loading' || docStore.documents.length === 0}
 				>
@@ -224,9 +228,13 @@ $effect(() => {
 					<!-- Drop zone -->
 					<!-- svelte-ignore a11y_click_events_have_key_events -->
 					<div
-						class="dropzone"
-						class:dragging={isDragging}
-						class:analysing={importStatus === 'analysing'}
+						class={[
+							'dropzone',
+							{
+								dragging: isDragging,
+								analysing: importStatus === 'analysing',
+							},
+						]}
 						role="button"
 						tabindex="0"
 						aria-label="Drop zip file or click to browse"
@@ -305,8 +313,10 @@ $effect(() => {
 								<RotateCcw size={13} /> Choose different file
 							</button>
 							<button
-								class="action-btn primary"
-								class:loading={importStatus === 'importing'}
+								class={[
+									'action-btn primary',
+									{ loading: importStatus === 'importing' },
+								]}
 								onclick={handleImport}
 								disabled={preview.newDocs === 0 && !overwriteDuplicates}
 							>

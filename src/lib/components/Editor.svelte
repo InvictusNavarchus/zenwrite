@@ -236,7 +236,7 @@ $effect(() => {
 
 <div class="editor-container">
 	{#if docStore.currentDocument}
-		<div class="top-nav" class:zen={uiState.zenMode}>
+		<div class={['top-nav', { zen: uiState.zenMode }]}>
 			<button class="mobile-menu" onclick={() => uiState.sidebarOpen = !uiState.sidebarOpen}>
 				<Menu size={24} />
 			</button>
@@ -250,8 +250,7 @@ $effect(() => {
 				</button>
 				<div class="pill-divider"></div>
 				<button
-					class="action-btn zen-btn"
-					class:active={uiState.zenMode}
+					class={['action-btn zen-btn', { active: uiState.zenMode }]}
 					onclick={uiState.toggleZenMode}
 					title={uiState.zenMode ? 'Exit Zen Mode (Esc)' : 'Enter Zen Mode'}
 				>

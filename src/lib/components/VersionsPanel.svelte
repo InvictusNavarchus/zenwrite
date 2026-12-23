@@ -27,6 +27,7 @@ let checkpointDone = $state(false);
 let deletingId: string | null = $state(null);
 let restoring = $state(false);
 let mobileView: 'list' | 'detail' = $state('list');
+const selectedVersion = $derived(versionStore.selectedVersion);
 
 // ─── Load versions when panel opens ──────────────────────────────────────────
 
@@ -198,7 +199,7 @@ $effect(() => {
 		<div class="panel-body">
 
 			<!-- ─── Left: list + checkpoint ─────────────────────────── -->
-			<div class="col-list" class:mobile-hidden={mobileView === 'detail'}>
+			<div class={['col-list', { 'mobile-hidden': mobileView === 'detail' }]}>
 
 				<!-- Checkpoint creator -->
 				<div class="checkpoint-bar">
@@ -214,8 +215,7 @@ $effect(() => {
 						/>
 					</div>
 					<button
-						class="checkpoint-btn"
-						class:done={checkpointDone}
+						class={['checkpoint-btn', { done: checkpointDone }]}
 						onclick={saveCheckpoint}
 						disabled={isSavingCheckpoint || !docStore.currentDocument}
 					>
@@ -263,9 +263,13 @@ $effect(() => {
 					{:else}
 						{#each versionStore.versions as v (v.id)}
 							<div
-								class="version-item"
-								class:selected={versionStore.selectedId === v.id}
-								class:manual={v.label !== null}
+								class={[
+									'version-item',
+									{
+										selected: versionStore.selectedId === v.id,
+										manual: v.label !== null,
+									},
+								]}
 								onclick={() => selectVersion(v)}
 								onkeydown={(e) => e.key === 'Enter' && selectVersion(v)}
 								role="button"
@@ -300,8 +304,7 @@ $effect(() => {
 								</div>
 
 								<button
-									class="delete-btn"
-									class:deleting={deletingId === v.id}
+									class={['delete-btn', { deleting: deletingId === v.id }]}
 									onclick={(e) => handleDelete(v, e)}
 									aria-label="Delete this version"
 									title="Delete"
@@ -319,9 +322,8 @@ $effect(() => {
 			</div>
 
 			<!-- ─── Right: preview / detail ─────────────────────────── -->
-			<div class="col-detail" class:mobile-hidden={mobileView === 'list'}>
-				{#if versionStore.selectedVersion}
-					{@const v = versionStore.selectedVersion}
+			<div class={['col-detail', { 'mobile-hidden': mobileView === 'list' }]}>
+				{#if selectedVersion}
 					<div class="detail-pane">
 						<!-- Back button (mobile) -->
 						<button class="back-btn" onclick={() => { mobileView = 'list'; versionStore.selectedId = null; }}>
@@ -330,40 +332,39 @@ $effect(() => {
 
 						<div class="detail-header">
 							<div class="detail-meta">
-								{#if v.label}
+								{#if selectedVersion.label}
 									<span class="detail-badge manual-badge">
-										<BookMarked size={11} /> {v.label}
+										<BookMarked size={11} /> {selectedVersion.label}
 									</span>
 								{:else}
 									<span class="detail-badge auto-badge">
 										<Clock size={11} /> Auto-save
 									</span>
 								{/if}
-								<span class="detail-time">{formatFullTime(v.createdAt)}</span>
+								<span class="detail-time">{formatFullTime(selectedVersion.createdAt)}</span>
 							</div>
 							<div class="detail-stats">
-								<span><Type size={11} /> {v.wordCount.toLocaleString()} words</span>
-								<span><Hash size={11} /> {v.charCount.toLocaleString()} chars</span>
+								<span><Type size={11} /> {selectedVersion.wordCount.toLocaleString()} words</span>
+								<span><Hash size={11} /> {selectedVersion.charCount.toLocaleString()} chars</span>
 							</div>
 						</div>
 
-						{#if v.metadata.tags && v.metadata.tags.length > 0}
+						{#if selectedVersion.metadata.tags && selectedVersion.metadata.tags.length > 0}
 							<div class="detail-tags">
 								<Tag size={11} />
-								{#each v.metadata.tags as tag}
+								{#each selectedVersion.metadata.tags as tag}
 									<span class="detail-tag">{tag}</span>
 								{/each}
 							</div>
 						{/if}
 
-						<div class="detail-title">{v.title || 'Untitled'}</div>
+						<div class="detail-title">{selectedVersion.title || 'Untitled'}</div>
 
-						<div class="detail-content">{v.content || '(empty)'}</div>
+						<div class="detail-content">{selectedVersion.content || '(empty)'}</div>
 
 						<button
-							class="restore-btn"
-							class:loading={restoring}
-							onclick={() => handleRestore(v)}
+							class={['restore-btn', { loading: restoring }]}
+							onclick={() => handleRestore(selectedVersion)}
 							disabled={restoring}
 						>
 							{#if restoring}

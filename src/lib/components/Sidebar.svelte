@@ -144,7 +144,7 @@ const isFiltered = $derived(
 );
 </script>
 
-<aside class="sidebar frosted-glass" class:open={uiState.sidebarOpen} class:zen={uiState.zenMode}>
+<aside class={['sidebar frosted-glass', { open: uiState.sidebarOpen, zen: uiState.zenMode }]}>
 	<!-- Inner wrapper stays at fixed 280px so content doesn't squish during the
 	     width-collapse animation. overflow:hidden on the aside clips it cleanly. -->
 	<div class="sidebar-inner">
@@ -212,7 +212,7 @@ const isFiltered = $derived(
 								<span>Clear</span>
 							</span>
 						{/if}
-						<span class="chevron" class:rotated={tagFilterOpen}>
+						<span class={['chevron', { rotated: tagFilterOpen }]}>
 							<ChevronRight size={13} />
 						</span>
 					</div>
@@ -229,8 +229,7 @@ const isFiltered = $derived(
 					>
 						{#each allTags as tag (tag)}
 							<button
-								class="tag-chip"
-								class:active={selectedTags.has(tag)}
+								class={['tag-chip', { active: selectedTags.has(tag) }]}
 								onclick={() => toggleTag(tag)}
 								aria-pressed={selectedTags.has(tag)}
 								title={`Filter by "${tag}"`}
@@ -294,8 +293,7 @@ const isFiltered = $derived(
 			{:else}
 				{#each displayedDocs as doc (doc.id)}
 					<div
-						class="file-item"
-						class:active={docStore.currentDocId === doc.id}
+						class={['file-item', { active: docStore.currentDocId === doc.id }]}
 						onclick={() => handleFileClick(doc.id)}
 						onkeydown={(e) => e.key === 'Enter' && handleFileClick(doc.id)}
 						role="button"
@@ -309,8 +307,7 @@ const isFiltered = $derived(
 								<span class="file-tags">
 									{#each doc.metadata.tags as tag (tag)}
 										<button
-											class="tag"
-											class:highlighted={selectedTags.has(tag)}
+											class={['tag', { highlighted: selectedTags.has(tag) }]}
 											onclick={(e) => { e.stopPropagation(); toggleTag(tag); }}
 											title={selectedTags.has(tag) ? `Remove "${tag}" filter` : `Filter by "${tag}"`}
 										>{tag}</button>

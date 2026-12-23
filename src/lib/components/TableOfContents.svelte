@@ -44,9 +44,10 @@ function close() {
 	  mirroring the sidebar's translateX(-100%), so the editor stays perfectly still.
 -->
 <aside
-	class="toc-panel frosted-glass"
-	class:open={uiState.tocOpen}
-	class:zen={uiState.zenMode}
+	class={[
+		'toc-panel frosted-glass',
+		{ open: uiState.tocOpen, zen: uiState.zenMode },
+	]}
 	aria-label="Table of Contents"
 >
 	<div class="toc-inner">
