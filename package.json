@@ -17,7 +17,7 @@
 		"check:fix": "biome check --write"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.4.15",
+		"@biomejs/biome": "2.6.12",
 		"@sveltejs/adapter-static": "^3.0.10",
 		"@sveltejs/kit": "^2.61.0",
 		"@sveltejs/vite-plugin-svelte": "^7.1.2",
