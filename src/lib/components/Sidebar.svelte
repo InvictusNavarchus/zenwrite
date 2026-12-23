@@ -31,6 +31,7 @@ const miniSearch = $derived.by(() => {
 		fields: ['title', 'content', 'tags'],
 		storeFields: ['id'],
 		extractField: (doc: Document, field: string) => {
+			if (field === 'title') return doc.metadata.title;
 			if (field === 'tags') return (doc.metadata.tags ?? []).join(' ');
 			return (doc as unknown as Record<string, unknown>)[field] as string;
 		},
