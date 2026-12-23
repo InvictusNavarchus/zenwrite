@@ -1,4 +1,5 @@
 <script lang="ts">
+import { history, historyKeymap } from '@codemirror/commands';
 import { markdown } from '@codemirror/lang-markdown';
 import { syntaxHighlighting } from '@codemirror/language';
 import { drawSelection, EditorView, keymap } from '@codemirror/view';
@@ -117,10 +118,11 @@ $effect(() => {
 				editorView = new EditorView({
 					doc: currentDocument.content,
 					extensions: [
+						history(),
 						drawSelection(),
 						handleEnterKeyAtDOMLevel,
 						EditorView.lineWrapping,
-						keymap.of(markdownKeymap),
+						keymap.of([...markdownKeymap, ...historyKeymap]),
 						markdown(),
 						syntaxHighlighting(customHighlightStyle, { fallback: true }),
 						minimalTheme,
