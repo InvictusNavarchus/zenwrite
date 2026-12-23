@@ -2,6 +2,7 @@
 import {
 	Archive,
 	CheckCircle,
+	Clock,
 	Download,
 	FileWarning,
 	RotateCcw,
@@ -9,6 +10,7 @@ import {
 	X,
 } from '@lucide/svelte';
 import { slide } from 'svelte/transition';
+import { autoBackup, INTERVAL_OPTIONS } from '#lib/auto-backup.svelte.ts';
 import {
 	exportBackup,
 	type ImportPreview,
@@ -30,6 +32,7 @@ async function handleExport() {
 		await exportBackup(docStore.documents, (doc) =>
 			docStore.getAstroExport(doc),
 		);
+		autoBackup.recordBackup(docStore.documents);
 		exportStatus = 'done';
 		setTimeout(() => {
 			exportStatus = 'idle';
@@ -326,6 +329,52 @@ $effect(() => {
 				{/if}
 			</div>
 
+			<!-- ── Automatic Backup Card ──────────────────────────────────── -->
+			<div class="card wide">
+				<div class="card-header">
+					<Clock size={15} />
+					<h3>Automatic backup</h3>
+				</div>
+				<p class="card-description">
+					Downloads the same zip to your downloads folder while ZenWrite is open,
+					but only when something has changed since the last backup.
+				</p>
+
+				<div class="auto-settings">
+					<label class="checkbox-label">
+						<input
+							type="checkbox"
+							bind:checked={autoBackup.enabled}
+							onchange={autoBackup.saveSettings}
+						/>
+						<span>Back up automatically</span>
+					</label>
+					<label class="interval-label">
+						<span>At most every</span>
+						<select
+							bind:value={autoBackup.intervalMinutes}
+							onchange={autoBackup.saveSettings}
+						>
+							{#each INTERVAL_OPTIONS as option (option.minutes)}
+								<option value={option.minutes}>{option.label}</option>
+							{/each}
+						</select>
+					</label>
+				</div>
+
+				{#if autoBackup.failed}
+					<div class="feedback error" transition:slide={{ duration: 150 }}>
+						<FileWarning size={14} /> The last automatic backup failed. ZenWrite will keep retrying while it is open.
+					</div>
+				{/if}
+
+				<p class="card-description">
+					Last backup started: {autoBackup.lastBackupAt
+						? formatDate(new Date(autoBackup.lastBackupAt).toISOString())
+						: 'never'}
+				</p>
+			</div>
+
 		</div>
 	</div>
 {/if}
@@ -404,6 +453,10 @@ $effect(() => {
 		border: 1px solid var(--border);
 		border-radius: 14px;
 		padding: 18px;
+	}
+
+	.card.wide {
+		grid-column: 1 / -1;
 	}
 
 	.card-header {
@@ -614,6 +667,33 @@ $effect(() => {
 		accent-color: var(--accent);
 		width: 14px;
 		height: 14px;
+		cursor: pointer;
+	}
+
+	/* ── Automatic backup ────────────────────────────────────────────── */
+	.auto-settings {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+	}
+
+	.interval-label {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 0.82rem;
+		color: var(--text-muted);
+	}
+
+	.interval-label select {
+		font: inherit;
+		color: var(--text);
+		background: var(--bg);
+		border: 1px solid var(--border);
+		border-radius: 7px;
+		padding: 5px 8px;
 		cursor: pointer;
 	}
 

@@ -1,6 +1,7 @@
 <script lang="ts">
 import '../app.css';
 import { onMount } from 'svelte';
+import { autoBackup } from '#lib/auto-backup.svelte.ts';
 import { toggleFrontmatter } from '#lib/components/Frontmatter.svelte';
 import { docStore } from '#lib/doc-store.svelte.ts';
 import { tabPresence } from '#lib/tab-presence.svelte.ts';
@@ -43,6 +44,7 @@ function initApp() {
 	docStore.init();
 	tabPresence.init();
 	versionStore.init();
+	autoBackup.init();
 }
 
 // Keep tabPresence in sync whenever the active document changes.
@@ -55,6 +57,7 @@ $effect(() => {
 <svelte:window
 	onkeydown={handleGlobalShortcut}
 	onbeforeunload={tabPresence.handleBeforeUnload}
+	onstorage={autoBackup.handleStorage}
 />
 <svelte:document
 	onfullscreenchange={uiState.handleFullscreenChange}
