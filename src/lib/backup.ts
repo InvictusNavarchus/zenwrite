@@ -15,6 +15,13 @@ function slugify(title: string): string {
 	);
 }
 
+/** Local time as `YYYY-MM-DD-HHmm`, so backups sort by name in the order they were made. */
+function fileTimestamp(d: Date): string {
+	const pad = (n: number) => String(n).padStart(2, '0');
+	const date = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+	return `${date}-${pad(d.getHours())}${pad(d.getMinutes())}`;
+}
+
 // ─── Export ─────────────────────────────────────────────────────────────────
 
 export interface BackupManifest {
@@ -65,8 +72,7 @@ export async function exportBackup(
 		type: 'application/zip',
 	});
 
-	const date = new Date().toISOString().split('T')[0];
-	let filename = `zenwrite-backup-${date}.zip`;
+	let filename = `zenwrite-backup-${fileTimestamp(new Date())}.zip`;
 	if (window.location.hostname === 'localhost') {
 		filename = `localhost-${filename}`;
 	}
