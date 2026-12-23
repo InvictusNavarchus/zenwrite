@@ -11,7 +11,7 @@ import {
 	Trash2,
 	Type,
 	X,
-} from 'lucide-svelte';
+} from '@lucide/svelte';
 import { slide } from 'svelte/transition';
 import { docStore } from '#lib/doc-store.svelte.ts';
 import type { DocumentMetadata } from '#lib/types.ts';

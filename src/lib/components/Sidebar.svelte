@@ -13,7 +13,7 @@ import {
 	Tag,
 	Trash,
 	X,
-} from 'lucide-svelte';
+} from '@lucide/svelte';
 import MiniSearch from 'minisearch';
 import { slide } from 'svelte/transition';
 import { docStore } from '#lib/doc-store.svelte.ts';

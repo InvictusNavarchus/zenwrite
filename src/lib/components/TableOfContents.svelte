@@ -1,5 +1,5 @@
 <script lang="ts">
-import { X } from 'lucide-svelte';
+import { X } from '@lucide/svelte';
 import { docStore } from '#lib/doc-store.svelte.ts';
 import { uiState } from '#lib/ui-state.svelte.ts';
 

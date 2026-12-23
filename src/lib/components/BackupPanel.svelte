@@ -7,7 +7,7 @@ import {
 	RotateCcw,
 	Upload,
 	X,
-} from 'lucide-svelte';
+} from '@lucide/svelte';
 import { slide } from 'svelte/transition';
 import {
 	exportBackup,

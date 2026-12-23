@@ -11,7 +11,7 @@ import {
 	Menu,
 	Minimize2,
 	X,
-} from 'lucide-svelte';
+} from '@lucide/svelte';
 import { untrack } from 'svelte';
 import { fade, fly } from 'svelte/transition';
 import { docStore } from '#lib/doc-store.svelte.ts';
