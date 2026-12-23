@@ -84,8 +84,8 @@ async function handleDelete(v: DocumentVersion, e: MouseEvent) {
 async function handleRestore(v: DocumentVersion) {
 	if (!docStore.currentDocument || restoring) return;
 	restoring = true;
-	const restoredMetadata = structuredClone(v.metadata) as DocumentMetadata;
 	try {
+		const restoredMetadata = $state.snapshot(v.metadata) as DocumentMetadata;
 		// Safety: checkpoint the current state first
 		await versionStore.createCheckpoint(
 			docStore.currentDocument,
