@@ -138,7 +138,7 @@ function handleTagInputChange(e: Event) {
 		<span class="meta-divider">·</span>
 		<button 
 			class="fm-toggle-btn" 
-			onclick={toggleFrontmatter}
+			onclick={() => toggleFrontmatter(false)}
 			title="Toggle Properties"
 		>
 			{#if isFrontmatterOpen}
