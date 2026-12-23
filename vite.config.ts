@@ -24,10 +24,7 @@ export default defineConfig({
 			output: {
 				manualChunks(id) {
 					// Separate codemirror chunk
-					if (
-						id.includes('node_modules/@codemirror') ||
-						id.includes('node_modules/codemirror')
-					) {
+					if (id.includes('node_modules/@codemirror')) {
 						return 'vendor-codemirror';
 					}
 				},
