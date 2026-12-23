@@ -13,7 +13,7 @@
         "@lezer/highlight": "^1.2.5",
         "fflate": "^0.8.4",
         "idb": "^8.0.4",
-        "js-yaml": "^4.1.1",
+        "js-yaml": "^5.6.1",
         "lucide-svelte": "^1.0.1",
         "marked": "^18.4.4",
         "minisearch": "^7.3.0",
@@ -24,7 +24,6 @@
         "@sveltejs/kit": "^3.7.0",
         "@sveltejs/ts-content-mapper": "^0.2.2",
         "@sveltejs/vite-plugin-svelte": "^7.4.0",
-        "@types/js-yaml": "^4.0.9",
         "@types/marked": "^6.0.0",
         "lefthook": "^2.3.3",
         "oxlint": "^1.99.0",
@@ -198,8 +197,6 @@
 
     "@types/estree": ["@types/estree@1.0.11", "", {}, "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg=="],
 
-    "@types/js-yaml": ["@types/js-yaml@4.0.9", "", {}, "sha512-k4MGaQl5TGo/iipqb2UDG2UwjXziSWkh0uysQelTlJpX1qGlpUZYm8PnO4DxG1qBomtJUdYJ6qR6xdIah10JLg=="],
-
     "@types/marked": ["@types/marked@6.0.0", "", { "dependencies": { "marked": "*" } }, "sha512-jmjpa4BwUsmhxcfsgUit/7A9KbrC48Q0q8KvnY107ogcjGgTFDlIL3RpihNpx2Mu1hM4mdFQjoVc4O6JoGKHsA=="],
 
     "@typescript/typescript-aix-ppc64": ["@typescript/typescript-aix-ppc64@7.1.2", "", { "os": "aix", "cpu": "ppc64" }, "sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg=="],
@@ -246,7 +243,7 @@
 
     "acorn": ["acorn@8.19.2", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA=="],
 
-    "argparse": ["argparse@2.0.1", "", {}, "sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q=="],
+    "argparse": ["argparse@3.0.5", "", {}, "sha512-U1dXhyJkpza1NJXMyVfCTWtELao3TFxb8BW060AdsHFNCOtfRxPCCB9vQTthvAJJv7WdSX1wFBc6r4/y/zeiyw=="],
 
     "aria-query": ["aria-query@5.3.1", "", {}, "sha512-Z/ZeOgVl7bcSYZ/u/rh0fOpvEpq//LZmdbkXyc7syVzjPAhfOa9ebsdTSjEBDU4vs5nC98Kfduj1uFo0qyET3g=="],
 
@@ -278,7 +275,7 @@
 
     "is-reference": ["is-reference@3.0.3", "", { "dependencies": { "@types/estree": "^1.0.6" } }, "sha512-ixkJoqQvAP88E6wLydLGGqCJsrFUnqoH6HnaczB8XmDH1oaWU+xxdptvikTgaEhtZ53Ky6YXiBuUI2WXLMCwjw=="],
 
-    "js-yaml": ["js-yaml@4.1.1", "", { "dependencies": { "argparse": "^2.0.1" }, "bin": { "js-yaml": "bin/js-yaml.js" } }, "sha512-qQKT4zQxXl8lLwBtHMWwaTcGfFOZviOJet3Oy/xmGk2gZH677CJM9EvtfdSkgWcATZhj/55JZ0rmy3myCT5lsA=="],
+    "js-yaml": ["js-yaml@5.6.1", "", { "dependencies": { "argparse": "^3.0.3" }, "bin": { "js-yaml": "bin/js-yaml.mjs" } }, "sha512-4JvNA7WykflevZVCbqF7eXF6rlAf6MJnjaHtglP4ZL5IILblKtqDvlrQPoGZ9UayRXn+C8SRMCMj7YV7YJlPrw=="],
 
     "lefthook": ["lefthook@2.3.3", "", { "optionalDependencies": { "lefthook-android-arm64": "2.3.3", "lefthook-darwin-arm64": "2.3.3", "lefthook-darwin-x64": "2.3.3", "lefthook-freebsd-arm64": "2.3.3", "lefthook-freebsd-x64": "2.3.3", "lefthook-linux-arm64": "2.3.3", "lefthook-linux-x64": "2.3.3", "lefthook-openbsd-arm64": "2.3.3", "lefthook-openbsd-x64": "2.3.3", "lefthook-windows-arm64": "2.3.3", "lefthook-windows-x64": "2.3.3" }, "hasInstallScript": true, "bin": { "lefthook": "bin/index.js" } }, "sha512-nUhgDucuyHyaPsDyVDnRsb5RUBIkP1MobSYUU1dDxwyPFj9vEMXOfX7tgja/1Tf7fk+S19HGQP7G8Qt/aQ0+IQ=="],
 

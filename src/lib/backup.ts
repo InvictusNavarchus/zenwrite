@@ -1,5 +1,5 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
-import yaml from 'js-yaml';
+import { load } from 'js-yaml';
 import type { Document, DocumentMetadata } from './types';
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
@@ -149,7 +149,7 @@ function parseMdToDocument(text: string, filename: string): Document {
 
 	if (fmMatch) {
 		try {
-			config = (yaml.load(fmMatch[1]) as Partial<DocumentMetadata>) ?? {};
+			config = (load(fmMatch[1]) as Partial<DocumentMetadata>) ?? {};
 		} catch {
 			// malformed frontmatter — keep defaults
 		}

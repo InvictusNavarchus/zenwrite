@@ -1,4 +1,4 @@
-import yaml from 'js-yaml';
+import { dump } from 'js-yaml';
 import { deleteDocument, getDocument, getDocuments, saveDocument } from './db';
 import {
 	broadcastDelete,
@@ -324,7 +324,7 @@ export class DocStore {
 		}
 
 		try {
-			const frontmatter = yaml.dump(clonedConfig);
+			const frontmatter = dump(clonedConfig);
 			return `---\n${frontmatter}---\n\n${doc.content}`;
 		} catch (e) {
 			return `---\ntitle: ${clonedConfig.title}\n---\n\n${doc.content}`;
