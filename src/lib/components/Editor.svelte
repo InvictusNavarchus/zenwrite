@@ -1,6 +1,6 @@
 <script lang="ts">
 import { history, historyKeymap } from '@codemirror/commands';
-import { markdown } from '@codemirror/lang-markdown';
+import { markdown, markdownLanguage } from '@codemirror/lang-markdown';
 import { syntaxHighlighting } from '@codemirror/language';
 import { drawSelection, EditorView, keymap } from '@codemirror/view';
 import {
@@ -123,7 +123,10 @@ $effect(() => {
 						handleEnterKeyAtDOMLevel,
 						EditorView.lineWrapping,
 						keymap.of([...markdownKeymap, ...historyKeymap]),
-						markdown({ addKeymap: false }), // list keys are in markdownKeymap
+						markdown({
+							base: markdownLanguage, // GFM: strikethrough, tables, task lists
+							addKeymap: false, // list keys are in markdownKeymap
+						}),
 						syntaxHighlighting(customHighlightStyle, { fallback: true }),
 						minimalTheme,
 						EditorView.theme({}, { dark: uiState.theme === 'dark' }),
