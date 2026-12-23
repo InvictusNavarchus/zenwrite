@@ -2,7 +2,8 @@
   headers:
     Content-Security-Policy:
       default-src: ["'none'"]
-      script-src: ["'self'", "https://www.statcounter.com", "{{CSP_SCRIPT_HASHES}}"]
+      script-src:
+        ["'self'", "https://www.statcounter.com", "{{CSP_SCRIPT_HASHES}}"]
       style-src: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"]
       img-src: ["'self'", "https://c.statcounter.com"]
       worker-src: ["blob:"]

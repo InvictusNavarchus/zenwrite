@@ -38,12 +38,7 @@ async function handleExport() {
 
 // ─── Import state ────────────────────────────────────────────────────────────
 type ImportStatus =
-	| 'idle'
-	| 'analysing'
-	| 'ready'
-	| 'importing'
-	| 'done'
-	| 'error';
+	'idle' | 'analysing' | 'ready' | 'importing' | 'done' | 'error';
 let importStatus: ImportStatus = $state('idle');
 let importError = $state('');
 let isDragging = $state(false);
