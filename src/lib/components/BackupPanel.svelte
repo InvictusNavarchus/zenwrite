@@ -9,9 +9,13 @@ import {
 	X,
 } from 'lucide-svelte';
 import { slide } from 'svelte/transition';
-import { exportBackup, type ImportPreview, previewImport } from '$lib/backup';
-import { docStore } from '$lib/doc-store.svelte';
-import { uiState } from '$lib/ui-state.svelte';
+import {
+	exportBackup,
+	type ImportPreview,
+	previewImport,
+} from '#lib/backup.ts';
+import { docStore } from '#lib/doc-store.svelte.ts';
+import { uiState } from '#lib/ui-state.svelte.ts';
 
 // ─── Export state ────────────────────────────────────────────────────────────
 type ExportStatus = 'idle' | 'loading' | 'done' | 'error';

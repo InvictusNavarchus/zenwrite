@@ -11,8 +11,8 @@ export function toggleFrontmatter(focusTags: boolean) {
 <script lang="ts">
 import { ChevronDown, ChevronRight, X } from 'lucide-svelte';
 import { slide } from 'svelte/transition';
-import { docStore } from '$lib/doc-store.svelte';
-import { uiState } from '$lib/ui-state.svelte';
+import { docStore } from '#lib/doc-store.svelte.ts';
+import { uiState } from '#lib/ui-state.svelte.ts';
 import { tick } from 'svelte'
 import {
 	autoResizeTextarea,

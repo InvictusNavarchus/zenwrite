@@ -1,4 +1,4 @@
-import { docStore } from '$lib/doc-store.svelte';
+import { docStore } from '#lib/doc-store.svelte.ts';
 
 export function formatDate(ts: number): string {
 	return new Intl.DateTimeFormat('en-US', {

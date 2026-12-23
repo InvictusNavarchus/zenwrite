@@ -16,9 +16,9 @@ import {
 } from 'lucide-svelte';
 import MiniSearch from 'minisearch';
 import { slide } from 'svelte/transition';
-import { docStore } from '$lib/doc-store.svelte';
-import type { Document } from '$lib/types';
-import { uiState } from '$lib/ui-state.svelte';
+import { docStore } from '#lib/doc-store.svelte.ts';
+import type { Document } from '#lib/types.ts';
+import { uiState } from '#lib/ui-state.svelte.ts';
 
 // --- Search ---
 

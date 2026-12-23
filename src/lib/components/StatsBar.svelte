@@ -1,6 +1,6 @@
 <script lang="ts">
-import { docStore } from '$lib/doc-store.svelte';
-import { uiState } from '$lib/ui-state.svelte';
+import { docStore } from '#lib/doc-store.svelte.ts';
+import { uiState } from '#lib/ui-state.svelte.ts';
 
 const stats = $derived.by(() => {
 	const doc = docStore.currentDocument;

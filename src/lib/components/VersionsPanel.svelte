@@ -13,11 +13,11 @@ import {
 	X,
 } from 'lucide-svelte';
 import { slide } from 'svelte/transition';
-import { docStore } from '$lib/doc-store.svelte';
-import type { DocumentMetadata } from '$lib/types';
-import { uiState } from '$lib/ui-state.svelte';
-import { versionStore } from '$lib/version-store.svelte';
-import type { DocumentVersion } from '$lib/versions-db';
+import { docStore } from '#lib/doc-store.svelte.ts';
+import type { DocumentMetadata } from '#lib/types.ts';
+import { uiState } from '#lib/ui-state.svelte.ts';
+import { versionStore } from '#lib/version-store.svelte.ts';
+import type { DocumentVersion } from '#lib/versions-db.ts';
 
 // ─── Local state ──────────────────────────────────────────────────────────────
 

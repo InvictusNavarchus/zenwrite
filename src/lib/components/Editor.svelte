@@ -13,15 +13,15 @@ import {
 } from 'lucide-svelte';
 import { untrack } from 'svelte';
 import { fade, fly } from 'svelte/transition';
-import { docStore } from '$lib/doc-store.svelte';
+import { docStore } from '#lib/doc-store.svelte.ts';
 import {
 	customHighlightStyle,
 	handleEnterKeyAtDOMLevel,
 	markdownKeymap,
 	minimalTheme,
-} from '$lib/editor/commands';
-import { tabPresence } from '$lib/tab-presence.svelte';
-import { uiState } from '$lib/ui-state.svelte';
+} from '#lib/editor/commands.ts';
+import { tabPresence } from '#lib/tab-presence.svelte.ts';
+import { uiState } from '#lib/ui-state.svelte.ts';
 import Frontmatter from './Frontmatter.svelte';
 import StatsBar from './StatsBar.svelte';
 
