@@ -1,3 +1,7 @@
+import {
+	deleteMarkupBackward,
+	insertNewlineContinueMarkupCommand,
+} from '@codemirror/lang-markdown';
 import { HighlightStyle } from '@codemirror/language';
 import { EditorSelection } from '@codemirror/state';
 import type { Command } from '@codemirror/view';
@@ -245,7 +249,14 @@ const insertNewline: Command = (view) => {
 };
 
 export const markdownKeymap = [
+	// Continues or exits lists; returns false elsewhere, so insertNewline must follow.
+	// nonTightLists: false makes Enter on an empty item leave the list right away.
+	{
+		key: 'Enter',
+		run: insertNewlineContinueMarkupCommand({ nonTightLists: false }),
+	},
 	{ key: 'Enter', run: insertNewline },
+	{ key: 'Backspace', run: deleteMarkupBackward },
 	{ key: 'Mod-b', run: toggleInlineMarkup('**') },
 	{ key: 'Mod-i', run: toggleInlineMarkup('*') },
 	{ key: 'Mod-`', run: toggleInlineMarkup('`') },

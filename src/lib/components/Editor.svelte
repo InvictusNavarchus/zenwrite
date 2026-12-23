@@ -123,7 +123,7 @@ $effect(() => {
 						handleEnterKeyAtDOMLevel,
 						EditorView.lineWrapping,
 						keymap.of([...markdownKeymap, ...historyKeymap]),
-						markdown(),
+						markdown({ addKeymap: false }), // list keys are in markdownKeymap
 						syntaxHighlighting(customHighlightStyle, { fallback: true }),
 						minimalTheme,
 						EditorView.theme({}, { dark: uiState.theme === 'dark' }),
